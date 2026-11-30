@@ -1,2 +1,2 @@
 # Kustar_logic_board_games
-можно будет поменять
+Kustar's project with mill ans checkers 
