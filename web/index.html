@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мельница</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1 id="title">Загрузка движка…</h1>
+
+  <div id="layout">
+    <!-- Шкала оценки: сверху 1 (побеждают белые), снизу -1 (побеждают чёрные) -->
+    <div id="bar-box">
+      <div id="bar-labels"><span>1</span><span>0</span><span>−1</span></div>
+      <div id="bar"><div id="bar-white"></div></div>
+      <div id="bar-value">—</div>
+    </div>
+
+    <svg id="board" viewBox="0 0 800 800" aria-label="Доска мельницы"></svg>
+
+    <aside id="side">
+      <div class="card">
+        <div id="count-white"></div>
+        <div id="count-black"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Последний ход / подсказка</div>
+        <div id="last-text">—</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Ходы партии</div>
+        <div id="history">—</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Сохранённые партии: <span id="saved-count">0</span></div>
+        <button id="btn-export" type="button">Экспорт JSON</button>
+        <button id="btn-clear" type="button">Очистить</button>
+      </div>
+    </aside>
+  </div>
+
+  <div id="controls">
+    <div class="row">
+      <button id="btn-new" type="button">Новая игра</button>
+      <button id="btn-back" type="button" title="Шаг назад">←</button>
+      <button id="btn-forward" type="button" title="Шаг вперёд">→</button>
+      <button id="btn-hint" type="button">Подсказка</button>
+      <button id="btn-ai" type="button">Ход компьютера</button>
+    </div>
+    <div class="row">
+      <label>Режим
+        <select id="mode">
+          <option value="0">Вдвоём</option>
+          <option value="1">Я играю белыми</option>
+          <option value="-1">Я играю чёрными</option>
+        </select>
+      </label>
+      <label>Уровень
+        <select id="level">
+          <option value="2">Лёгкий (глубина 2)</option>
+          <option value="4" selected>Средний (глубина 4)</option>
+          <option value="5">Сильный (глубина 5)</option>
+          <option value="6">Максимум (глубина 6)</option>
+        </select>
+      </label>
+      <label><input type="checkbox" id="show-eval" checked> Показывать оценку</label>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/dexie@3.2.7/dist/dexie.min.js"></script>
+  <script src="storage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
