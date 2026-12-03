@@ -1,5 +1,7 @@
 # Kustar_logic_board_games
 Kustar's project with mill ans checkers 
+
+
 Правила мельницы (Nine Men's Morris).
 
 
