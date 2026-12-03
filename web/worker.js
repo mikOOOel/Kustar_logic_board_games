@@ -6,7 +6,7 @@
 
 importScripts("https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js");
 
-// Python-файлы движка (лежат в папке engine/ на два уровня выше этого файла)
+// Python-файлы движка
 const PY_FILES = ["morris.py", "morris_eval.py", "morris_search.py", "morris_api.py"];
 
 // Команды, которые разрешено вызывать со страницы
@@ -17,7 +17,7 @@ let api = null;
 async function init() {
   const pyodide = await loadPyodide();
   for (const name of PY_FILES) {
-    const url = new URL("../../engine/" + name, self.location.href);
+    const url = new URL("../engine/" + name, self.location.href);
     const response = await fetch(url);
     if (!response.ok) {
       throw new Error("Не удалось загрузить " + name + " (" + response.status + ")");
