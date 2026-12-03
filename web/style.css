@@ -1,0 +1,152 @@
+:root {
+  --page: #f0f0f0;
+  --text: #1f1f1f;
+  --board-bg: #f2e0c3;
+  --line: #946f51;
+  --white-piece: #f8f8f8;
+  --black-piece: #262626;
+  --card: #fbfaf6;
+  --border: #c9c5b8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #1b1b1b;
+    --text: #ececec;
+    --card: #262626;
+    --border: #444;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 12px;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--page);
+  color: var(--text);
+}
+
+h1 {
+  margin: 4px 0 14px;
+  text-align: center;
+  font-size: 1.4rem;
+  font-weight: normal;
+}
+h1.error { color: #b4471a; }
+
+#layout {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+/* ---------- шкала оценки ---------- */
+#bar-box {
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+  position: relative;
+  padding-bottom: 22px;
+}
+#bar-labels {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  text-align: right;
+}
+#bar {
+  position: relative;
+  width: 28px;
+  background: var(--black-piece);       /* нижняя часть: чёрные */
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+#bar-white {                              /* верхняя часть: белые */
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 50%;
+  background: var(--white-piece);
+  transition: height 0.4s ease;
+}
+#bar::after {                             /* линия нуля */
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 50%;
+  border-top: 1px dashed #888;
+}
+#bar-box.off #bar { opacity: 0.25; }
+#bar-value {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+/* ---------- доска ---------- */
+#board {
+  width: min(92vw, 620px);
+  height: min(92vw, 620px);
+  background: var(--board-bg);
+  border-radius: 6px;
+  touch-action: manipulation;
+}
+#board .line { stroke: var(--line); stroke-width: 6; fill: none; stroke-linecap: round; }
+#board .spot { fill: var(--line); }
+#board .label { fill: var(--line); font-size: 26px; text-anchor: middle; dominant-baseline: central; user-select: none; }
+#board .piece.white { fill: var(--white-piece); stroke: #333; stroke-width: 3; }
+#board .piece.black { fill: var(--black-piece); stroke: #fff; stroke-width: 3; }
+#board .piece.none { display: none; }
+#board .hit { fill: transparent; cursor: pointer; }
+
+#board .mark { fill: none; stroke-width: 7; display: none; }
+#board .mark.last    { display: inline; stroke: #d9b300; }
+#board .mark.removed { display: inline; stroke: #c0392b; stroke-dasharray: 8 8; }
+#board .mark.hint    { display: inline; stroke: #e67e22; }
+#board .mark.sel     { display: inline; stroke: #1f55a8; }
+#board .mark.target  { display: inline; stroke: #2e9b4f; }
+#board .mark.capture { display: inline; stroke: #c0392b; }
+
+/* ---------- правая панель ---------- */
+#side {
+  width: 230px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.card-title { font-size: 0.78rem; opacity: 0.7; margin-bottom: 4px; }
+#history { max-height: 150px; overflow-y: auto; font-family: "Courier New", monospace; font-size: 0.85rem; }
+#last-text { font-family: "Courier New", monospace; }
+
+/* ---------- кнопки ---------- */
+#controls { margin-top: 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+#controls .row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; align-items: center; }
+button, select {
+  font: inherit;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--card);
+  color: var(--text);
+}
+button { cursor: pointer; }
+button:hover:not(:disabled) { border-color: #1f55a8; }
+button:disabled { opacity: 0.45; cursor: default; }
+label { font-size: 0.9rem; display: flex; gap: 6px; align-items: center; }
+
+@media (max-width: 760px) {
+  #side { width: min(92vw, 620px); }
+}
