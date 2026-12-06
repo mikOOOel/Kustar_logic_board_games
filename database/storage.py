@@ -8,7 +8,7 @@ import sqlite3
 from datetime import datetime, timezone
 from typing import Any
 
-import games_vvs.database.db as db
+import database.db as db
 
 CHECKERS = "checkers"
 MILL = "mill"

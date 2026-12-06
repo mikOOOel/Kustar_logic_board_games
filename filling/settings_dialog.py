@@ -9,10 +9,10 @@ from PyQt6.QtGui import (
     QIcon, QPixmap, QPainter, QColor, QPen, QDesktopServices
 )
 
-import games_vvs.database.db as db
-import games_vvs.database.storage as storage
-from games_vvs.filling.app_settings import move_hints_enabled, store_move_hints
-from games_vvs.style.theme import THEMES, get_theme_key, set_theme_key
+import database.db as db
+import database.storage as storage
+from filling.app_settings import move_hints_enabled, store_move_hints
+from style.theme import THEMES, get_theme_key, set_theme_key
 
 CHECKERS = storage.CHECKERS
 MILL = storage.MILL

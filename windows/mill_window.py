@@ -7,8 +7,8 @@ from PyQt6.QtGui import (
 )
 
 from engines import morris, morris_eval, morris_search
-from games_vvs.filling.accounts import MILL
-from games_vvs.windows.game_window import GameWindow
+from filling.accounts import MILL
+from windows.game_window import GameWindow
 
 import glob
 import os

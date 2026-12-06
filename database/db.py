@@ -21,7 +21,7 @@ if sys.platform == "win32":
         if hasattr(_stream, "reconfigure"):
             _stream.reconfigure(encoding="utf-8", errors="replace")
 
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
 SCHEMA_PATH = BASE_DIR / "database" / "schema.sql"
 
@@ -488,7 +488,7 @@ def run_demo(game: str, db_path: str | Path | None = None) -> int:
         if __package__:
             from . import game_db
         else:
-            import games_vvs.database.game_db as game_db
+            import database.game_db as game_db
     except ImportError as exc:  # pragma: no cover
         raise RuntimeError("Не найден game_db.py — адаптеры движков отсутствуют") from exc
 

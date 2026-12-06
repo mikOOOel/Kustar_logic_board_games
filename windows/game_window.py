@@ -5,10 +5,10 @@ from PyQt6.QtWidgets import (
 from PyQt6.QtCore import Qt, QRectF, QPointF, QTimer
 from PyQt6.QtGui import QPainter, QColor, QPen, QPainterPath
 
-from games_vvs.style.theme import current_theme
-from games_vvs.filling.accounts import UserStore
-from games_vvs.filling.app_settings import move_hints_enabled
-from games_vvs.database.storage import now_iso, seconds_between
+from style.theme import current_theme
+from filling.accounts import UserStore
+from filling.app_settings import move_hints_enabled
+from database.storage import now_iso, seconds_between
 
 import copy
 
@@ -168,7 +168,7 @@ class GameWindow(QWidget):
         self.state_history = []
         self.history_index = 0
 
-        self.setStyleSheet(open("style.qss", encoding="utf-8").read())
+        self.setStyleSheet(open("style/style.qss", encoding="utf-8").read())
 
         self.create_widgets()
         self.create_layouts()

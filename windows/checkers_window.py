@@ -8,8 +8,8 @@ from PyQt6.QtGui import (
 
 from engines import checkers_ai
 from engines.checkers import Checkers
-from games_vvs.filling.accounts import CHECKERS
-from games_vvs.windows.game_window import GameWindow
+from filling.accounts import CHECKERS
+from windows.game_window import GameWindow
 
 import glob
 import os

@@ -8,13 +8,13 @@ from PyQt6.QtCore import (
 from PyQt6.QtGui import QIcon
 from PyQt6.QtSvgWidgets import QSvgWidget
 
-from games_vvs.filling.accounts import CHECKERS, MILL
-from games_vvs.filling.auth_dialog import AuthDialog
-from games_vvs.windows.checkers_window import CheckersWindow
-from games_vvs.windows.mill_window import MillWindow
-from games_vvs.filling.rules import RULES
-from games_vvs.filling.rules_dialog import RulesDialog
-from games_vvs.filling.settings_dialog import SettingsDialog
+from filling.accounts import CHECKERS, MILL
+from filling.auth_dialog import AuthDialog
+from windows.checkers_window import CheckersWindow
+from windows.mill_window import MillWindow
+from filling.rules import RULES
+from filling.rules_dialog import RulesDialog
+from filling.settings_dialog import SettingsDialog
 
 
 class GameCard(QPushButton):

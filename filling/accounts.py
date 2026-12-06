@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-import games_vvs.database.storage as storage
+import database.storage as storage
 
 CHECKERS = storage.CHECKERS
 MILL = storage.MILL

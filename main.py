@@ -6,11 +6,11 @@ from PyQt6.QtWidgets import QApplication
 from PyQt6.QtCore import QTimer
 from PyQt6.QtGui import QFontDatabase, QPalette, QColor
 
-from games_vvs.windows.splash_screen import SplashScreen
-from games_vvs.windows.main_window import MainWindow
-from games_vvs.filling.accounts import UserStore
+from windows.splash_screen import SplashScreen
+from windows.main_window import MainWindow
+from filling.accounts import UserStore
 
-STYLE_PATH = "style.qss"
+STYLE_PATH = "style/style.qss"
 FONTS_DIR = "assets/fonts"
 
 

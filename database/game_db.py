@@ -8,11 +8,11 @@ import time
 from pathlib import Path
 from typing import Any
 
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = Path(__file__).resolve().parent.parent
 if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
 
-import games_vvs.database.db as db  # noqa: E402
+import database.db as db  # noqa: E402
 from engines import morris  # noqa: E402
 from engines.checkers import Checkers  # noqa: E402
 
