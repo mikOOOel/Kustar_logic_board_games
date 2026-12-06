@@ -1,4 +1,4 @@
-"""Тесты SQLite-слоя. Запуск: python -m unittest discover -s tests -v"""
+"""Тесты SQLite-слоя."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-# Чтобы тесты работали из любого текущего каталога.
+# Корень проекта в sys.path, чтобы тесты работали из любого каталога.
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))

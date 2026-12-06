@@ -1,15 +1,8 @@
 #!/usr/bin/env python3
-"""SQLite-слой проекта Kustar_logic_board_games.
+"""SQLite-слой проекта: база партий для мельницы и шашек.
 
-База данных добавляется поверх существующих движков и не меняет их код:
-
-    data/morris.db     — мельница  (engine/morris*.py)
-    data/checkers.db   — шашки     (checkers.py)
-
-Примеры:
     python db.py init --game all
     python db.py stats --game all
-    python db.py history --game morris --game-id 1
     python db.py demo --game morris
 """
 
@@ -22,7 +15,7 @@ import sys
 from pathlib import Path
 from typing import Any, Iterable
 
-# Windows console часто использует cp1252 — принудительно выводим UTF-8.
+# UTF-8 в консоли Windows.
 if sys.platform == "win32":
     for _stream in (sys.stdout, sys.stderr):
         if hasattr(_stream, "reconfigure"):
@@ -37,9 +30,7 @@ GAME_TITLES = {"morris": "Мельница", "checkers": "Шашки"}
 DEFAULT_DB_PATHS = {game: DATA_DIR / f"{game}.db" for game in GAMES}
 
 
-# ---------------------------------------------------------------------------
 # Подключение и инициализация
-# ---------------------------------------------------------------------------
 def connect(db_path: str | Path) -> sqlite3.Connection:
     """Открыть соединение с включёнными внешними ключами."""
     conn = sqlite3.connect(str(db_path))
@@ -85,9 +76,7 @@ def init_db(
     return path
 
 
-# ---------------------------------------------------------------------------
 # JSON-поля
-# ---------------------------------------------------------------------------
 def _to_json(value: Any) -> str | None:
     if value is None:
         return None
@@ -124,9 +113,7 @@ def _decode_move_row(row: sqlite3.Row) -> dict[str, Any]:
     return data
 
 
-# ---------------------------------------------------------------------------
 # Пользователи и режимы
-# ---------------------------------------------------------------------------
 def create_user(
     conn: sqlite3.Connection,
     username: str,
@@ -197,9 +184,7 @@ def create_game_mode(
     return int(cur.lastrowid)
 
 
-# ---------------------------------------------------------------------------
 # Партии и ходы
-# ---------------------------------------------------------------------------
 def create_game(
     conn: sqlite3.Connection,
     user_id: int,
@@ -374,9 +359,7 @@ def list_games(conn: sqlite3.Connection, limit: int = 50) -> list[dict[str, Any]
     return [dict(row) for row in rows]
 
 
-# ---------------------------------------------------------------------------
 # Эксперименты
-# ---------------------------------------------------------------------------
 def create_model(
     conn: sqlite3.Connection,
     name: str,
@@ -447,9 +430,7 @@ def record_experiment_result(
     return int(cur.lastrowid)
 
 
-# ---------------------------------------------------------------------------
 # Статистика
-# ---------------------------------------------------------------------------
 def user_stats(
     conn: sqlite3.Connection, user_id: int | None = None
 ) -> list[dict[str, Any]]:
@@ -495,18 +476,12 @@ def experiment_summary(conn: sqlite3.Connection) -> list[dict[str, Any]]:
     return [dict(row) for row in rows]
 
 
-# ---------------------------------------------------------------------------
-# Демонстрация: случайная самоигра реального движка + сохранение в БД
-# ---------------------------------------------------------------------------
+# Демо-партия
 def run_demo(game: str, db_path: str | Path | None = None) -> int:
     path = db_path_for(game, db_path)
     if not path.exists():
         init_db(game, path)
 
-    # Импортируем адаптеры только здесь, чтобы db.py оставался независимым от игр.
-    # Добавляем корень проекта в sys.path, чтобы работали оба варианта запуска:
-    #   python db.py demo --game morris
-    #   python -m Kustar_logic_board_games.db demo --game morris
     if str(BASE_DIR) not in sys.path:
         sys.path.insert(0, str(BASE_DIR))
     try:
@@ -555,9 +530,7 @@ def run_demo(game: str, db_path: str | Path | None = None) -> int:
         conn.close()
 
 
-# ---------------------------------------------------------------------------
 # CLI
-# ---------------------------------------------------------------------------
 def _print_rows(title: str, rows: list[dict[str, Any]], columns: list[str]) -> None:
     print(f"\n{title}")
     if not rows:

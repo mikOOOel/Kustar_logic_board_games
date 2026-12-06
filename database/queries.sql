@@ -1,8 +1,5 @@
--- ============================================================
---  Примеры SQL-запросов (SQLite)
---  Запуск: sqlite3 data/morris.db < database/queries.sql
---  или:    sqlite3 data/checkers.db < database/queries.sql
--- ============================================================
+-- Примеры SQL-запросов (SQLite).
+-- Запуск: sqlite3 data/morris.db < database/queries.sql
 
 -- 1. Победы, число партий и длительность по пользователям.
 SELECT

@@ -1,28 +1,4 @@
-"""Адаптеры между существующими движками и SQLite-слоем.
-
-Важно: этот файл ничего не меняет в `engine/` и `checkers.py`. Он только
-импортирует их и записывает партии/ходы через `db.py`.
-
-Использование:
-
-    import db, game_db
-
-    conn = db.connect("data/morris.db")
-    user_id = db.get_or_create_user(conn, "alice")
-    mode_id = db.get_game_mode(conn, "pvp")["id"]
-
-    recorder = game_db.MorrisRecorder(conn, user_id, mode_id)
-    recorder.apply(("put", 0, None))
-    recorder.apply(("put", 9, None))
-    ...
-    recorder.finish()
-
-Для шашек:
-
-    recorder = game_db.CheckersRecorder(conn, user_id, mode_id)
-    recorder.apply((5, 0, 4, 1))
-    ...
-"""
+"""Адаптеры движков мельницы и шашек к SQLite-слою."""
 
 from __future__ import annotations
 
@@ -32,8 +8,6 @@ import time
 from pathlib import Path
 from typing import Any
 
-# Разрешаем импорт и как `python db.py ...`, и как
-# `python -m Kustar_logic_board_games.db ...`.
 BASE_DIR = Path(__file__).resolve().parent
 if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
@@ -43,9 +17,7 @@ from engine import morris  # noqa: E402
 from checkers import Checkers  # noqa: E402
 
 
-# ---------------------------------------------------------------------------
 # Мельница
-# ---------------------------------------------------------------------------
 def morris_state_json(state: dict[str, Any]) -> dict[str, Any]:
     return {
         "board": state["board"],
@@ -60,7 +32,7 @@ def morris_player(state: dict[str, Any]) -> str:
 
 
 def morris_result(state: dict[str, Any]) -> str | None:
-    """Результат с точки зрения белых (человек/пользователь — белые)."""
+    """Результат с точки зрения белых."""
     winner = morris.winner(state)
     if winner is None:
         return None
@@ -168,9 +140,7 @@ def play_random_morris(
     return recorder.game_id
 
 
-# ---------------------------------------------------------------------------
 # Шашки
-# ---------------------------------------------------------------------------
 def checkers_state_json(game: Checkers) -> dict[str, Any]:
     return {
         "board": [row[:] for row in game.board],

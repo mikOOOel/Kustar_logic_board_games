@@ -1,25 +1,9 @@
--- ============================================================
---  Kustar_logic_board_games / SQLite schema
---
---  Одна схема используется для двух баз:
---    data/morris.db    — мельница
---    data/checkers.db  — шашки
---
---  Таблицы:
---    users              — пользователи
---    game_modes         — режимы игры
---    games              — партии (сохранение/загрузка)
---    moves              — история ходов
---    models             — модели ИИ
---    experiments        — эксперименты
---    experiment_results — результаты партий в экспериментах
--- ============================================================
+-- Kustar_logic_board_games / SQLite schema
+-- Одна схема для двух баз: data/morris.db (мельница), data/checkers.db (шашки).
 
 PRAGMA foreign_keys = ON;
 
--- ------------------------------------------------------------
--- Пользователи
--- ------------------------------------------------------------
+-- users
 CREATE TABLE IF NOT EXISTS users (
     id           INTEGER PRIMARY KEY AUTOINCREMENT,
     username     TEXT    NOT NULL UNIQUE
@@ -29,9 +13,7 @@ CREATE TABLE IF NOT EXISTS users (
     last_seen_at TEXT
 );
 
--- ------------------------------------------------------------
--- Режимы игры
--- ------------------------------------------------------------
+-- game_modes
 CREATE TABLE IF NOT EXISTS game_modes (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,
     code        TEXT    NOT NULL UNIQUE CHECK (length(trim(code)) > 0),
@@ -40,10 +22,7 @@ CREATE TABLE IF NOT EXISTS game_modes (
     is_active   INTEGER NOT NULL DEFAULT 1 CHECK (is_active IN (0, 1))
 );
 
--- ------------------------------------------------------------
--- Партии
--- initial_state / final_state — JSON-снимки позиции.
--- ------------------------------------------------------------
+-- games; initial_state / final_state — JSON-снимки позиции.
 CREATE TABLE IF NOT EXISTS games (
     id               INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id          INTEGER NOT NULL REFERENCES users(id)      ON DELETE CASCADE,
@@ -64,12 +43,10 @@ CREATE TABLE IF NOT EXISTS games (
     ))
 );
 
--- ------------------------------------------------------------
--- История ходов
+-- moves
 -- ply — номер полухода внутри партии (1, 2, 3, …).
 -- move_text — ход в человекочитаемой нотации ("d6", "a1-d1xg7", "17-21").
 -- board_state — JSON-снимок позиции после хода.
--- ------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS moves (
     id           INTEGER PRIMARY KEY AUTOINCREMENT,
     game_id      INTEGER NOT NULL REFERENCES games(id) ON DELETE CASCADE,
@@ -89,9 +66,7 @@ CREATE TABLE IF NOT EXISTS moves (
            OR board_state IS NOT NULL)
 );
 
--- ------------------------------------------------------------
--- Модели ИИ
--- ------------------------------------------------------------
+-- models
 CREATE TABLE IF NOT EXISTS models (
     id         INTEGER PRIMARY KEY AUTOINCREMENT,
     name       TEXT    NOT NULL CHECK (length(trim(name)) > 0),
@@ -102,9 +77,7 @@ CREATE TABLE IF NOT EXISTS models (
     UNIQUE (name, version)
 );
 
--- ------------------------------------------------------------
--- Эксперименты
--- ------------------------------------------------------------
+-- experiments
 CREATE TABLE IF NOT EXISTS experiments (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,
     model_id    INTEGER NOT NULL REFERENCES models(id) ON DELETE CASCADE,
@@ -117,10 +90,8 @@ CREATE TABLE IF NOT EXISTS experiments (
     CHECK (finished_at IS NULL OR finished_at >= started_at)
 );
 
--- ------------------------------------------------------------
--- Результаты эксперимента: одна строка = одна партия модели.
+-- experiment_results: одна строка = одна партия модели.
 -- result указан с точки зрения модели: win/loss/draw.
--- ------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS experiment_results (
     id               INTEGER PRIMARY KEY AUTOINCREMENT,
     experiment_id    INTEGER NOT NULL REFERENCES experiments(id) ON DELETE CASCADE,
@@ -132,9 +103,7 @@ CREATE TABLE IF NOT EXISTS experiment_results (
     UNIQUE (experiment_id, game_id)
 );
 
--- ------------------------------------------------------------
--- Индексы
--- ------------------------------------------------------------
+-- indexes
 CREATE INDEX IF NOT EXISTS idx_games_user         ON games(user_id);
 CREATE INDEX IF NOT EXISTS idx_games_mode         ON games(game_mode_id);
 CREATE INDEX IF NOT EXISTS idx_games_status       ON games(status);
@@ -145,10 +114,7 @@ CREATE INDEX IF NOT EXISTS idx_results_experiment ON experiment_results(experime
 CREATE INDEX IF NOT EXISTS idx_results_game       ON experiment_results(game_id);
 CREATE INDEX IF NOT EXISTS idx_results_result     ON experiment_results(result);
 
--- ------------------------------------------------------------
--- Представления для статистики
--- ------------------------------------------------------------
-
+-- views
 CREATE VIEW IF NOT EXISTS v_user_stats AS
 SELECT
     u.id AS user_id,
