@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 180" width="100%" height="100%">
+  <defs>
+    <!-- Градиент для иконки -->
+    <linearGradient id="mainGrad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4a69a8" />
+      <stop offset="100%" stop-color="#14213d" />
+    </linearGradient>
+
+    <!-- Градиент для текста (СДЕЛАЛИ МЯГЧЕ: #2b4475 -> #14213d) -->
+    <linearGradient id="textGrad" x1="210" y1="40" x2="600" y2="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2b4475" />
+      <stop offset="100%" stop-color="#14213d" />
+    </linearGradient>
+
+    <radialGradient id="nodeGrad" cx="30%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#6b85c4" />
+      <stop offset="100%" stop-color="#14213d" />
+    </radialGradient>
+
+    <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#14213d" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#14213d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- ИКОНКА -->
+  <g transform="translate(10, 0)">
+    <circle cx="90" cy="90" r="80" stroke="url(#mainGrad)" stroke-width="6" fill="none" />
+    <circle cx="90" cy="90" r="64" stroke="#4a69a8" stroke-width="2.5" fill="none" />
+    <g>
+      <line x1="90" y1="26" x2="90" y2="90" stroke="url(#mainGrad)" stroke-width="5" />
+      <circle cx="90" cy="26" r="8" fill="url(#nodeGrad)" />
+      <line x1="90" y1="26" x2="90" y2="90" stroke="url(#mainGrad)" stroke-width="5" transform="rotate(45 90 90)" />
+      <circle cx="90" cy="26" r="8" fill="url(#nodeGrad)" transform="rotate(45 90 90)" />
+      <line x1="90" y1="26" x2="90" y2="90" stroke="url(#mainGrad)" stroke-width="5" transform="rotate(90 90 90)" />
+      <circle cx="90" cy="26" r="8" fill="url(#nodeGrad)" transform="rotate(90 90 90)" />
+      <line x1="90" y1="26" x2="90" y2="90" stroke="url(#mainGrad)" stroke-width="5" transform="rotate(135 90 90)" />
+      <circle cx="90" cy="26" r="8" fill="url(#nodeGrad)" transform="rotate(135 90 90)" />
+      <line x1="90" y1="26" x2="90" y2="90" stroke="url(#mainGrad)" stroke-width="5" transform="rotate(180 90 90)" />
+      <circle cx="90" cy="26" r="8" fill="url(#nodeGrad)" transform="rotate(180 90 90)" />
+      <line x1="90" y1="26" x2="90" y2="90" stroke="url(#mainGrad)" stroke-width="5" transform="rotate(225 90 90)" />
+      <circle cx="90" cy="26" r="8" fill="url(#nodeGrad)" transform="rotate(225 90 90)" />
+      <line x1="90" y1="26" x2="90" y2="90" stroke="url(#mainGrad)" stroke-width="5" transform="rotate(270 90 90)" />
+      <circle cx="90" cy="26" r="8" fill="url(#nodeGrad)" transform="rotate(270 90 90)" />
+      <line x1="90" y1="26" x2="90" y2="90" stroke="url(#mainGrad)" stroke-width="5" transform="rotate(315 90 90)" />
+      <circle cx="90" cy="26" r="8" fill="url(#nodeGrad)" transform="rotate(315 90 90)" />
+    </g>
+    <circle cx="90" cy="90" r="35" fill="url(#centerGlow)" />
+    <circle cx="90" cy="90" r="18" fill="#14213d" />
+  </g>
+
+  <!-- ТЕКСТ -->
+  <text x="210" y="118" font-family="'Arial Black', 'Impact', sans-serif" font-size="80" font-weight="900" fill="url(#textGrad)" letter-spacing="2">KUSTAR</text>
+</svg>

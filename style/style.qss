@@ -1,0 +1,574 @@
+/* База */
+
+QWidget {
+    font-family: "Montserrat";
+    color: #14213d;
+}
+
+/* Заставка */
+
+QWidget#splash {
+    background-color: #f4f0e6;
+}
+
+QProgressBar#splashProgress {
+    background-color: #e6dfd0;
+    border: none;
+    border-radius: 6px;
+}
+
+QProgressBar#splashProgress::chunk {
+    background-color: #9fb982;
+    border-radius: 6px;
+}
+
+/* Главное окно */
+
+QMainWindow#mainWindow,
+QWidget#centralWidget {
+    background-color: #f4f0e6;
+}
+
+QLabel#profileName {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+QLabel#profileStats {
+    font-size: 11px;
+    color: #7b8494;
+}
+
+QPushButton#accountButton {
+    background-color: transparent;
+    border: 1px solid #14213d;
+    color: #14213d;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 10px;
+}
+
+QPushButton#accountButton:hover {
+    background-color: #14213d;
+    color: #f4f0e6;
+}
+
+QPushButton#accountButton:pressed {
+    background-color: #0d1628;
+}
+
+QPushButton#gameCard {
+    background-color: #faf6ec;
+    border: 2px solid #ece4d3;
+    border-radius: 24px;
+}
+
+QPushButton#gameCard:hover {
+    border: 2px solid #14213d;
+}
+
+QLabel#gameTitle {
+    background-color: transparent;
+    border: none;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #14213d;
+}
+
+QPushButton#rulesButton {
+    background-color: transparent;
+    border: none;
+    color: #4a69a8;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 8px;
+}
+
+QPushButton#rulesButton:hover {
+    color: #14213d;
+    background-color: #ece4d3;
+}
+
+/* Кнопка настроек */
+
+QToolButton#settingsButton {
+    background-color: transparent;
+    border: none;
+    border-radius: 12px;
+}
+
+QToolButton#settingsButton:hover {
+    background-color: #eae3d4;
+}
+
+QToolButton#settingsButton:pressed {
+    background-color: #ddd4c1;
+}
+
+/* Диалоги */
+
+QDialog#settingsDialog,
+QDialog#authDialog,
+QDialog#rulesDialog {
+    background-color: #f4f0e6;
+}
+
+QLabel#dialogTitle {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #14213d;
+}
+
+QLabel#dialogHint {
+    font-size: 12px;
+    color: #7b8494;
+}
+
+QLabel#sectionTitle {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #9aa1ad;
+}
+
+QLabel#statValue {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+QLabel#statLabel {
+    font-size: 12px;
+    color: #7b8494;
+}
+
+QLabel#errorLabel {
+    color: #c0392b;
+    font-size: 12px;
+}
+
+/* Поля ввода и вкладки */
+
+QLineEdit {
+    background-color: #faf6ec;
+    border: 1px solid #e2dac8;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 14px;
+    color: #14213d;
+    selection-background-color: #14213d;
+    selection-color: #f4f0e6;
+}
+
+QLineEdit:focus {
+    border: 1px solid #14213d;
+}
+
+QTabWidget#authTabs::pane {
+    border: none;
+}
+
+QTabBar::tab {
+    background-color: transparent;
+    color: #9aa1ad;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    border-bottom: 2px solid transparent;
+}
+
+QTabBar::tab:hover {
+    color: #14213d;
+}
+
+QTabBar::tab:selected {
+    color: #14213d;
+    border-bottom: 2px solid #14213d;
+}
+
+/* ========================
+   Чекбоксы
+   ======================== */
+
+QCheckBox {
+    font-size: 14px;
+    color: #14213d;
+    spacing: 12px;
+}
+
+QCheckBox::indicator {
+    width: 22px;
+    height: 22px;
+    border: 2px solid #14213d;
+    border-radius: 7px;
+    background-color: transparent;
+}
+
+QCheckBox::indicator:hover {
+    background-color: #eae3d4;
+}
+
+QCheckBox::indicator:checked {
+    background-color: #14213d;
+    border: 2px solid #14213d;
+    image: url(assets/check.svg);
+}
+
+/* ========================
+   Текст правил
+   ======================== */
+
+QTextBrowser#rulesText {
+    background-color: #faf6ec;
+    border: 1px solid #e2dac8;
+    border-radius: 14px;
+    padding: 12px;
+    font-size: 14px;
+    color: #14213d;
+}
+
+/* ========================
+   Кнопки
+   ======================== */
+
+QPushButton#primaryButton {
+    background-color: #14213d;
+    color: #f4f0e6;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+QPushButton#primaryButton:hover {
+    background-color: #1f3358;
+}
+
+QPushButton#primaryButton:pressed {
+    background-color: #0d1628;
+}
+
+QPushButton#secondaryButton {
+    background-color: transparent;
+    border: 1px solid #14213d;
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #14213d;
+}
+
+QPushButton#secondaryButton:hover {
+    background-color: #eae3d4;
+}
+
+QFrame#dbPanel {
+    background-color: #faf6ec;
+    border: 1px solid #e2dac8;
+    border-radius: 12px;
+}
+
+QLabel#dbStatus {
+    font-size: 13px;
+    font-weight: 600;
+    color: #14213d;
+}
+
+QLabel#dbDetails {
+    font-size: 11px;
+    color: #7b8494;
+}
+
+QPushButton#savedButton {
+    background-color: transparent;
+    border: 1px solid #14213d;
+    border-radius: 8px;
+    padding: 4px 4px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #14213d;
+}
+
+QPushButton#savedButton:hover {
+    background-color: #eae3d4;
+}
+
+QPushButton#savedButton:pressed {
+    background-color: #ddd4c1;
+}
+
+QPushButton#themeButton {
+    background-color: #faf6ec;
+    border: 1px solid #e2dac8;
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #14213d;
+    text-align: left;
+    outline: none;
+}
+
+QPushButton#themeButton:hover {
+    border-color: #14213d;
+}
+
+QPushButton#themeButton:checked {
+    border: 2px solid #14213d;
+    background-color: #ece4d3;
+}
+
+/* ========================
+   Окна игр
+   ======================== */
+
+QWidget#checkersWindow {
+    background-color: #f4f0e6;
+}
+
+QWidget#millWindow {
+    background-color: #f4f0e6;
+}
+
+QWidget#millBoard {
+    background-color: transparent;
+}
+
+QWidget#centerPanel {
+    background-color: transparent;
+}
+
+QWidget#rightColumn {
+    background-color: transparent;
+}
+
+QLabel#gameStatus {
+    background-color: transparent;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #14213d;
+}
+
+/* Шкала оценки */
+
+QFrame#evalBar {
+    background-color: transparent;
+    border: none;
+}
+
+QLabel#evalMark {
+    font-size: 11px;
+    color: #7b8494;
+}
+
+QLabel#evalValue {
+    font-size: 11px;
+    font-weight: 600;
+    color: #7b8494;
+}
+
+/* Область доски */
+
+QFrame#boardPlaceholder {
+    background-color: #14213d;
+    border: none;
+    border-radius: 28px;
+}
+
+/* Сама доска */
+
+QFrame#boardFrame {
+    background-color: transparent;
+    border: none;
+}
+
+QPushButton#lightCell,
+QPushButton#darkCell {
+    border: none;
+    border-radius: 0;
+    padding: 0;
+}
+
+QPushButton#lightCell {
+    background-color: #f4f0e6;
+}
+
+QPushButton#darkCell {
+    background-color: #14213d;
+}
+
+/* Координаты по краям доски */
+
+QLabel#boardCoord {
+    font-size: 11px;
+    font-weight: 600;
+    color: #9aa1ad;
+}
+
+/* Панели справа */
+
+QFrame#sidePanel {
+    background-color: #faf6ec;
+    border: 1px solid #e2dac8;
+    border-radius: 16px;
+}
+
+QLabel#panelTitle {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #9aa1ad;
+}
+
+QLabel#panelText {
+    font-size: 14px;
+    color: #14213d;
+}
+
+/* Список истории ходов */
+
+QListWidget#historyList {
+    background-color: #fffdf8;
+    border: 1px solid #e2dac8;
+    border-radius: 10px;
+    padding: 6px;
+    font-size: 13px;
+    color: #14213d;
+    outline: none;
+}
+
+QListWidget#historyList::item {
+    padding: 6px 8px;
+    border-radius: 6px;
+}
+
+QListWidget#historyList::item:selected {
+    background-color: #14213d;
+    color: #f4f0e6;
+}
+
+QListWidget#historyList QScrollBar:vertical {
+    background: transparent;
+    width: 10px;
+    margin: 0;
+    border: none;
+    border-radius: 5px;
+}
+
+QListWidget#historyList QScrollBar::handle:vertical {
+    background: #d8cfbd;
+    min-height: 32px;
+    border: none;
+    border-radius: 5px;
+}
+
+QListWidget#historyList QScrollBar::handle:vertical:hover {
+    background: #b9ae98;
+}
+
+QListWidget#historyList QScrollBar::add-line:vertical,
+QListWidget#historyList QScrollBar::sub-line:vertical {
+    height: 0;
+    background: transparent;
+}
+
+QListWidget#historyList QScrollBar::add-page:vertical,
+QListWidget#historyList QScrollBar::sub-page:vertical {
+    background: transparent;
+}
+
+/* Кнопки игры */
+
+QPushButton#gameButton {
+    background-color: #14213d;
+    color: #f4f0e6;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 18px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+QPushButton#gameButton:hover {
+    background-color: #1f3358;
+}
+
+QPushButton#gameButton:pressed {
+    background-color: #0d1628;
+}
+
+QPushButton#gameButton:disabled {
+    background-color: #c9c3b8;
+    color: #f4f0e6;
+}
+
+QPushButton#navButton {
+    background-color: #faf6ec;
+    color: #14213d;
+    border: 1px solid #e2dac8;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: 700;
+    padding: 0;
+}
+
+QPushButton#navButton:hover {
+    background-color: #eae3d4;
+    border-color: #14213d;
+}
+
+QPushButton#navButton:pressed {
+    background-color: #ddd4c1;
+}
+
+/* Подписи полей настроек */
+
+QLabel#fieldLabel {
+    font-size: 13px;
+    font-weight: 600;
+    color: #7b8494;
+}
+
+/* Выпадающие списки */
+
+QComboBox {
+    background-color: #faf6ec;
+    border: 1px solid #e2dac8;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 13px;
+    color: #14213d;
+    min-width: 140px;
+}
+
+QComboBox:hover {
+    border-color: #14213d;
+}
+
+QComboBox::drop-down {
+    border: none;
+    width: 26px;
+}
+
+QComboBox::down-arrow {
+    image: url(assets/chevron-down.svg);
+    width: 12px;
+    height: 8px;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #faf6ec;
+    border: 1px solid #e2dac8;
+    border-radius: 8px;
+    padding: 4px;
+    selection-background-color: #14213d;
+    selection-color: #f4f0e6;
+    outline: none;
+}
