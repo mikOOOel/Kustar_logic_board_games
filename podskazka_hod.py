@@ -92,7 +92,6 @@ def suggest_move(game, depth=2):
         if better_for_white or better_for_black:
             best_score = score
             best_move = move
-            # Reuse the best root score when searching the remaining moves.
             if game.current_player == 1:
                 alpha = best_score
             else:
