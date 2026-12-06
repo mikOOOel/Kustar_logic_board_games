@@ -27,12 +27,20 @@
 from __future__ import annotations
 
 import random
+import sys
 import time
+from pathlib import Path
 from typing import Any
 
-import db
-from engine import morris
-from checkers import Checkers
+# Разрешаем импорт и как `python db.py ...`, и как
+# `python -m Kustar_logic_board_games.db ...`.
+BASE_DIR = Path(__file__).resolve().parent
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
+
+import db  # noqa: E402
+from engine import morris  # noqa: E402
+from checkers import Checkers  # noqa: E402
 
 
 # ---------------------------------------------------------------------------

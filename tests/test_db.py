@@ -3,12 +3,18 @@
 from __future__ import annotations
 
 import sqlite3
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-import db
-import game_db
+# Чтобы тесты работали из любого текущего каталога.
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+import db  # noqa: E402
+import game_db  # noqa: E402
 
 
 class DatabaseTestCase(unittest.TestCase):

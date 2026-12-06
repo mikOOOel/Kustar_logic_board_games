@@ -504,8 +504,16 @@ def run_demo(game: str, db_path: str | Path | None = None) -> int:
         init_db(game, path)
 
     # Импортируем адаптеры только здесь, чтобы db.py оставался независимым от игр.
+    # Добавляем корень проекта в sys.path, чтобы работали оба варианта запуска:
+    #   python db.py demo --game morris
+    #   python -m Kustar_logic_board_games.db demo --game morris
+    if str(BASE_DIR) not in sys.path:
+        sys.path.insert(0, str(BASE_DIR))
     try:
-        import game_db
+        if __package__:
+            from . import game_db
+        else:
+            import game_db
     except ImportError as exc:  # pragma: no cover
         raise RuntimeError("Не найден game_db.py — адаптеры движков отсутствуют") from exc
 
