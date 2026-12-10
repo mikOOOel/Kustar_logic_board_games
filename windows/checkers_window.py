@@ -1,7 +1,10 @@
 from PyQt6.QtWidgets import (
     QVBoxLayout, QGridLayout, QFrame, QApplication, QPushButton
 )
-from PyQt6.QtCore import Qt, QRectF, QPointF
+from PyQt6.QtCore import (
+    Qt, QRectF, QPointF, QObject, QRunnable,
+    QThreadPool, pyqtSignal, pyqtSlot,
+)
 from PyQt6.QtGui import (
     QFontDatabase, QPainter, QColor, QPen, QPolygonF
 )
@@ -200,6 +203,26 @@ class CheckerCell(QPushButton):
 
         painter.end()
 
+class MoveSearchSignals(QObject):
+    finished = pyqtSignal(object, object, object)
+
+
+class MoveSearch(QRunnable):
+    def __init__(self, token, game_copy, depth):
+        super().__init__()
+        self.token = token
+        self.game_copy = game_copy
+        self.depth = depth
+        self.signals = MoveSearchSignals()
+
+    def run(self):
+        try:
+            move = checkers_ai.suggest_move(self.game_copy, self.depth)
+        except Exception as error:
+            self.signals.finished.emit(self.token, None, str(error))
+        else:
+            self.signals.finished.emit(self.token, move, None)
+
 
 class CheckersWindow(GameWindow):
     GAME_KEY = CHECKERS
@@ -213,6 +236,7 @@ class CheckersWindow(GameWindow):
 
     def __init__(self, store=None, user_name=None):
         self.legal_moves = []
+        self._computer_search = None
         super().__init__(store, user_name)
 
     def create_board(self, host):
@@ -453,6 +477,64 @@ class CheckersWindow(GameWindow):
 
         self.record_state()
         self.check_game_over()
+
+    def computer_move(self):
+        if self.history_index != len(self.state_history) - 1:
+            return
+        if self.get_result() is not None:
+            return
+        if self.human_side is not None and self.current_player() == self.human_side:
+            return
+
+        position = self.game.get_state()
+        pending = self._computer_search
+        if pending is not None and pending[1] is self.game and pending[2] == position:
+            return
+
+        token = object()
+        task = MoveSearch(token, self.game.clone(), max(1, self.level_depth()))
+        self._computer_search = (token, self.game, position)
+
+        task.signals.finished.connect(
+            self._finish_computer_move, Qt.ConnectionType.QueuedConnection
+        )
+        self.status_label.setText("Компьютер думает…")
+        QThreadPool.globalInstance().start(task)
+
+    @pyqtSlot(object, object, object)
+    def _finish_computer_move(self, token, move, error):
+        pending = self._computer_search
+        if pending is None or pending[0] is not token:
+            return
+
+        self._computer_search = None
+        _, original_game, position = pending
+
+        if (
+            not self.isVisible()
+            or self.game is not original_game
+            or self.history_index != len(self.state_history) - 1
+            or self.game.get_state() != position
+        ):
+            return
+
+        if error is not None:
+            self.status_label.setText(f"Ошибка поиска: {error}")
+            return
+
+        if move is None or move not in self.game.get_legal_moves():
+            self.status_label.setText(self.turn_text())
+            return
+
+        self.apply_move(move)
+
+        if (
+            self.human_side is not None
+            and self.current_player() != self.human_side
+            and self.has_pending_continuation()
+            and self.get_result() is None
+        ):
+            self.computer_timer.start(100)
 
     def find_hint_move(self):
         moves = self.game.get_legal_moves()
