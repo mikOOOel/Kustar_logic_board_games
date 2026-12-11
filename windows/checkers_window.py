@@ -1,18 +1,22 @@
+import asyncio
+
 from PyQt6.QtWidgets import (
     QVBoxLayout, QGridLayout, QFrame, QApplication, QPushButton
 )
 from PyQt6.QtCore import (
-    Qt, QRectF, QPointF, QObject, QRunnable,
-    QThreadPool, pyqtSignal, pyqtSlot,
+    Qt, QRectF, QPointF
 )
 from PyQt6.QtGui import (
     QFontDatabase, QPainter, QColor, QPen, QPolygonF
 )
 
+from qasync import asyncSlot
+
 from engines import checkers_ai
 from engines.checkers import Checkers
 from filling.accounts import CHECKERS
 from windows.game_window import GameWindow
+
 
 import glob
 import os
@@ -203,26 +207,6 @@ class CheckerCell(QPushButton):
 
         painter.end()
 
-class MoveSearchSignals(QObject):
-    finished = pyqtSignal(object, object, object)
-
-
-class MoveSearch(QRunnable):
-    def __init__(self, token, game_copy, depth):
-        super().__init__()
-        self.token = token
-        self.game_copy = game_copy
-        self.depth = depth
-        self.signals = MoveSearchSignals()
-
-    def run(self):
-        try:
-            move = checkers_ai.suggest_move(self.game_copy, self.depth)
-        except Exception as error:
-            self.signals.finished.emit(self.token, None, str(error))
-        else:
-            self.signals.finished.emit(self.token, move, None)
-
 
 class CheckersWindow(GameWindow):
     GAME_KEY = CHECKERS
@@ -237,6 +221,7 @@ class CheckersWindow(GameWindow):
     def __init__(self, store=None, user_name=None):
         self.legal_moves = []
         self._computer_search = None
+        self._hint_in_progress = False
         super().__init__(store, user_name)
 
     def create_board(self, host):
@@ -478,7 +463,8 @@ class CheckersWindow(GameWindow):
         self.record_state()
         self.check_game_over()
 
-    def computer_move(self):
+    @asyncSlot()
+    async def computer_move(self):
         if self.history_index != len(self.state_history) - 1:
             return
         if self.get_result() is not None:
@@ -492,16 +478,23 @@ class CheckersWindow(GameWindow):
             return
 
         token = object()
-        task = MoveSearch(token, self.game.clone(), max(1, self.level_depth()))
+        game_copy = self.game.clone()
+        depth = max(1, self.level_depth())
+
         self._computer_search = (token, self.game, position)
-
-        task.signals.finished.connect(
-            self._finish_computer_move, Qt.ConnectionType.QueuedConnection
-        )
         self.status_label.setText("Компьютер думает…")
-        QThreadPool.globalInstance().start(task)
 
-    @pyqtSlot(object, object, object)
+        try:
+            loop = asyncio.get_running_loop()
+            move = await loop.run_in_executor(
+                None, checkers_ai.suggest_move, game_copy, depth
+            )
+        except Exception as error:
+            self._finish_computer_move(token, None, str(error))
+        else:
+            self._finish_computer_move(token, move, None)
+
+    
     def _finish_computer_move(self, token, move, error):
         pending = self._computer_search
         if pending is None or pending[0] is not token:
@@ -536,6 +529,48 @@ class CheckersWindow(GameWindow):
         ):
             self.computer_timer.start(100)
 
+    @asyncSlot()
+    async def show_hint(self):
+        if self._hint_in_progress:
+            return
+        if self.history_index != len(self.state_history) - 1:
+            return
+        if self.get_result() is not None:
+            return
+        if self.human_side is not None and self.current_player() != self.human_side:
+            return
+
+        game = self.game
+        position = game.get_state()
+        game_copy = game.clone()
+        depth = max(1, self.level_depth())
+
+        self._hint_in_progress = True
+        self.status_label.setText("Ищу подсказку…")
+
+        try:
+            loop = asyncio.get_running_loop()
+            move = await loop.run_in_executor(
+                None, checkers_ai.suggest_move, game_copy, depth
+            )
+        finally:
+            self._hint_in_progress = False
+
+        if (
+            not self.isVisible()
+            or self.game is not game
+            or self.history_index != len(self.state_history) - 1
+            or self.game.get_state() != position
+        ):
+            return
+
+        if move is None:
+            self.status_label.setText("Подсказка недоступна")
+            return
+
+        self.highlight_hint(move)
+        self.status_label.setText(self.hint_text(move))
+        
     def find_hint_move(self):
         moves = self.game.get_legal_moves()
         if not moves:
