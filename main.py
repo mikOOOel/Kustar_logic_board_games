@@ -5,6 +5,7 @@ import sys
 from PyQt6.QtWidgets import QApplication
 from PyQt6.QtCore import QTimer
 from PyQt6.QtGui import QFontDatabase, QPalette, QColor
+from qasync import QEventLoop
 
 from windows.splash_screen import SplashScreen
 from windows.main_window import MainWindow
@@ -54,8 +55,9 @@ def main():
     app.setStyleSheet(open(STYLE_PATH, encoding="utf-8").read())
 
     controller = AppController(app)
-    sys.exit(app.exec())
+    with QEventLoop(app) as loop:
+        return loop.run_forever()
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
