@@ -1,3 +1,8 @@
+import asyncio
+
+from qasync import asyncSlot
+
+
 from PyQt6.QtWidgets import (
     QWidget, QVBoxLayout, QApplication
 )
@@ -211,6 +216,7 @@ class MillWindow(GameWindow):
         self.targets = set()
         self.removable = set()
         self.pending_moves = []
+        self._searching_game = None
         super().__init__(store, user_name)
 
     def create_board(self, host):
@@ -390,6 +396,72 @@ class MillWindow(GameWindow):
         ]
         if candidates:
             self.choose_candidate(candidates)
+
+
+    @asyncSlot()
+    async def show_hint(self):
+        await self._search_move(hint=True)
+
+    @asyncSlot()
+    async def computer_move(self):
+        await self._search_move(hint=False)
+
+    async def _search_move(self, *, hint):
+        if self.history_index != len(self.state_history) - 1:
+            return
+        if self.get_result() is not None or self.pending_moves:
+            return
+
+        if self.human_side is not None:
+            human_turn = self.current_player() == self.human_side
+            if human_turn != hint:
+                return
+
+        game = self.game
+        if self._searching_game is game:
+            return
+
+        position = self.clone_state()
+        depth = max(1, self.level_depth())
+        self._searching_game = game
+        self.status_label.setText(
+            "Ищу подсказку…" if hint else "Компьютер думает…"
+        )
+
+        error = None
+        try:
+            loop = asyncio.get_running_loop()
+            move = await loop.run_in_executor(
+                None, morris_search.best_move, position, depth
+            )
+        except Exception as exc:
+            error = exc
+        finally:
+            if self._searching_game is game:
+                self._searching_game = None
+
+        if (
+            not self.isVisible()
+            or self.game is not game
+            or self.game != position
+            or self.history_index != len(self.state_history) - 1
+            or self.pending_moves
+        ):
+            return
+
+        if error is not None:
+            self.status_label.setText(f"Ошибка поиска: {error}")
+            return
+
+        if move not in morris.legal_moves(self.game):
+            self.status_label.setText(self.turn_status_text())
+            return
+
+        if hint:
+            self.highlight_hint(move)
+            self.status_label.setText(self.hint_text(move))
+        else:
+            self.apply_move(move)
 
     def find_hint_move(self):
         moves = morris.legal_moves(self.game)
